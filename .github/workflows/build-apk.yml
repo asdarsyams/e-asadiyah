@@ -1,0 +1,45 @@
+
+name: Build e-As'adiyah APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil kode aplikasi
+        uses: actions/checkout@v4
+
+      - name: Siapkan Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Siapkan Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instal Android SDK 37
+        run: |
+          sdkmanager "platforms;android-37"
+          yes | sdkmanager --licenses
+
+      - name: Siapkan Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Bangun APK
+        run: gradle :app:assembleDebug --stacktrace
+
+      - name: Simpan APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: e-asadiyah-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
