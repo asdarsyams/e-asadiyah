@@ -1,0 +1,6 @@
+{
+  "name": "e-As'adiyah",
+  "description": "Aplikasi manajemen jadwal mengajar, nilai siswa, dan absensi harian untuk guru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

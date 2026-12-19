@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-bukuguru-1f99c8f3-06a0-42fa-b7dc-b4ad83a9556b</string>
+    <string name="recaptcha_site_key" translatable="false">6LcHVUsuAAAAACz8bKxTv4Wd44DTp13YM9Q5Qkkw</string>
+</resources>

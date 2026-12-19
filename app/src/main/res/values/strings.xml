@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">e-As\'adiyah</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_schedule">Jadwal</string>
+    <string name="nav_attendance">Absensi</string>
+    <string name="nav_grades">Nilai</string>
+    <string name="nav_classes">Kelas</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="auth_tagline">Agenda mengajar, absensi harian, dan buku nilai siswa dalam satu genggaman yang rapi.</string>
+    <string name="auth_security_note">Data Anda tersinkronisasi aman ke akun Google pribadi dan dapat diakses kapan saja.</string>
+    <string name="cd_auth_hero">Ilustrasi meja guru yang rapi dengan buku agenda dan alat tulis</string>
+    <string name="cd_empty_illustration">Ilustrasi kalender dan buku pelajaran</string>
+    <string name="cd_profile_avatar">Foto profil guru</string>
+</resources>

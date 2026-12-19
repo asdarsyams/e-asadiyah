@@ -1,0 +1,195 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "Teacher Profile",
+      "description": "Extended profile, photo, homeroom info, taught subjects, and grading defaults.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "nip": { "type": "string" },
+        "nuptk": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "phone": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "homeroomTeacher": { "type": "boolean" },
+        "homeroomClassName": { "type": "string" },
+        "taughtSubjects": { "type": "array" },
+        "academicYear": { "type": "string" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "defaultKkm": { "type": "integer" },
+        "weightTugas": { "type": "integer" },
+        "weightUh": { "type": "integer" },
+        "weightUts": { "type": "integer" },
+        "weightUas": { "type": "integer" },
+        "weightProyek": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "semester", "defaultKkm", "weightTugas", "weightUh", "weightUts", "weightUas", "weightProyek", "createdAt", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "School Class",
+      "description": "A class/homeroom managed by the teacher.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "room": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "kkm": { "type": "integer" },
+        "colorIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "subject", "semester", "kkm", "colorIndex", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student enrolled in a teacher's class.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classId": { "type": "string" },
+        "absenNumber": { "type": "integer" },
+        "nis": { "type": "string" },
+        "fullName": { "type": "string" },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "parentContact": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "classId", "absenNumber", "fullName", "gender", "createdAt", "updatedAt"]
+    },
+    "TeachingSchedule": {
+      "title": "Teaching Schedule",
+      "description": "A recurring weekly teaching slot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "subject": { "type": "string" },
+        "dayOfWeek": { "type": "integer" },
+        "periodLabel": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "room": { "type": "string" },
+        "topic": { "type": "string" },
+        "colorIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "subject", "dayOfWeek", "startTime", "endTime", "colorIndex", "createdAt", "updatedAt"]
+    },
+    "TeachingJournal": {
+      "title": "Teaching Journal",
+      "description": "Lesson journal entry recording taught material and status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "scheduleId": { "type": "string" },
+        "classId": { "type": "string" },
+        "className": { "type": "string" },
+        "subject": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "topic": { "type": "string" },
+        "summary": { "type": "string" },
+        "status": { "type": "string", "enum": ["SELESAI", "BERLANGSUNG", "TERTUNDA"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "className", "subject", "dateKey", "topic", "status", "createdAt", "updatedAt"]
+    },
+    "AttendanceSession": {
+      "title": "Attendance Session",
+      "description": "Daily attendance sheet for a class on a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "records": { "type": "object" },
+        "notes": { "type": "object" },
+        "topic": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "classId", "dateKey", "records", "createdAt", "updatedAt"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "A graded assignment, exam, skill task, or attitude record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classId": { "type": "string" },
+        "title": { "type": "string" },
+        "domain": { "type": "string", "enum": ["KOGNITIF", "PSIKOMOTORIK", "SIKAP"] },
+        "category": { "type": "string", "enum": ["TUGAS", "UH", "UTS", "UAS", "PROYEK", "SIKAP"] },
+        "dateKey": { "type": "string" },
+        "maxScore": { "type": "number" },
+        "weight": { "type": "number" },
+        "description": { "type": "string" },
+        "scores": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "classId", "title", "category", "dateKey", "maxScore", "weight", "scores", "createdAt", "updatedAt"]
+    },
+    "CurriculumDoc": {
+      "title": "Curriculum Document",
+      "description": "Teaching material, CP, TP, ATP, or Modul Ajar.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "docType": { "type": "string", "enum": ["MATERI", "CP", "TP", "ATP", "MODUL_AJAR"] },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "classId": { "type": "string" },
+        "semester": { "type": "string", "enum": ["Ganjil", "Genap"] },
+        "duration": { "type": "string" },
+        "content": { "type": "string" },
+        "source": { "type": "string", "enum": ["MANUAL", "GEMINI"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "docType", "title", "subject", "semester", "source", "createdAt", "updatedAt"]
+    },
+    "QuestionBank": {
+      "title": "Question Bank",
+      "description": "Saved question sets generated with Gemini or written manually.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "domain": { "type": "string", "enum": ["KOGNITIF", "PSIKOMOTORIK", "SIKAP"] },
+        "difficulty": { "type": "string" },
+        "questionType": { "type": "string" },
+        "contentText": { "type": "string" },
+        "questionCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "domain", "contentText", "questionCount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/TeacherProfile" }, "description": "Teacher profile and defaults." },
+    "/users/{userId}/classes/{classId}": { "schema": { "$ref": "#/entities/SchoolClass" }, "description": "Classes taught." },
+    "/users/{userId}/students/{studentId}": { "schema": { "$ref": "#/entities/Student" }, "description": "Students in classes." },
+    "/users/{userId}/schedules/{scheduleId}": { "schema": { "$ref": "#/entities/TeachingSchedule" }, "description": "Weekly schedules." },
+    "/users/{userId}/journals/{journalId}": { "schema": { "$ref": "#/entities/TeachingJournal" }, "description": "Teaching journals." },
+    "/users/{userId}/attendances/{attendanceId}": { "schema": { "$ref": "#/entities/AttendanceSession" }, "description": "Daily attendance." },
+    "/users/{userId}/assessments/{assessmentId}": { "schema": { "$ref": "#/entities/Assessment" }, "description": "Assessments & grades." },
+    "/users/{userId}/curriculumDocs/{docId}": { "schema": { "$ref": "#/entities/CurriculumDoc" }, "description": "Materi, CP, TP, ATP, Modul Ajar." },
+    "/users/{userId}/questionBanks/{bankId}": { "schema": { "$ref": "#/entities/QuestionBank" }, "description": "Saved question banks." }
+  }
+}
